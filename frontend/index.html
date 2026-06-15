@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ethio -Social-media</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Auth pages -->
+    <div id="auth-screen" class="hidden">
+      <div class="auth-container">
+        <div class="auth-brand">
+          <i class="fa-solid fa-hashtag"></i>
+          <h1>ethio hayab media</h1>
+          <p>Connect. Share. Discover.</p>
+        </div>
+        <!-- Login -->
+        <div id="login-form" class="auth-card">
+          <h2>Welcome back</h2>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="login-email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••">
+          </div>
+          <p id="login-error" class="error-msg hidden"></p>
+          <button class="btn btn-primary btn-full" id="login-btn">Sign In</button>
+          <p class="auth-switch">Don't have an account? <a href="#" id="go-register">Sign up</a></p>
+        </div>
+        <!-- Register -->
+        <div id="register-form" class="auth-card hidden">
+          <h2>Create account</h2>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="reg-name" placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="reg-username" placeholder="johndoe">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="reg-email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="reg-password" placeholder="••••••••">
+          </div>
+          <p id="reg-error" class="error-msg hidden"></p>
+          <button class="btn btn-primary btn-full" id="register-btn">Create Account</button>
+          <p class="auth-switch">Already have an account? <a href="#" id="go-login">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="hidden">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+          <i class="fa-solid fa-hashtag"></i>
+          <span>Social-media-app</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="❤️" class="nav-item active" data-page="feed">
+            <i class="fa-solid fa-house"></i><span>Home</span>
+          </a>
+          <a href="💕" class="nav-item" data-page="explore">
+            <i class="fa-solid fa-compass"></i><span>Explore</span>
+          </a>
+          <a href="#" class="nav-item" data-page="notifications">
+            <i class="fa-solid fa-bell"></i><span>Notifications</span>
+            <span class="badge hidden" id="notif-badge">0</span>
+          </a>
+          <a href="#" class="nav-item" data-page="messages">
+            <i class="fa-solid fa-envelope"></i><span>Messages</span>
+            <span class="badge hidden" id="msg-badge">0</span>
+          </a>
+          <a href="#" class="nav-item" data-page="saved">
+            <i class="fa-solid fa-bookmark"></i><span>Saved</span>
+          </a>
+          <a href="#" class="nav-item" data-page="profile">
+            <i class="fa-solid fa-user"></i><span>Profile</span>
+          </a>
+        </nav>
+        <button class="btn btn-primary compose-btn" id="new-post-btn">
+          <i class="fa-solid fa-plus"></i> New Post
+        </button>
+        <div class="sidebar-user">
+          <img id="sidebar-avatar" src="" alt="avatar" class="avatar avatar-sm">
+          <div>
+            <div id="sidebar-name" class="fw-bold"></div>
+            <div id="sidebar-username" class="text-muted small"></div>
+          </div>
+          <button class="icon-btn" id="logout-btn" title="Logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Mobile top bar -->
+      <header class="mobile-header">
+        <button class="icon-btn" id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        <span class="mobile-logo"><i class="fa-solid fa-hashtag"></i> SocialHub</span>
+        <button class="icon-btn" id="mobile-search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Feed Page -->
+        <div id="page-feed" class="page active">
+          <div class="page-header"><h2>Home</h2></div>
+          <div class="create-post-card" id="create-post-quick">
+            <img id="quick-avatar" src="" class="avatar avatar-sm" alt="">
+            <button class="create-post-placeholder" id="open-post-modal">What's on your mind?</button>
+          </div>
+          <div id="feed-posts" class="posts-list">
+            <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i></div>
+          </div>
+        </div>
+
+        <!-- Explore Page -->
+        <div id="page-explore" class="page">
+          <div class="page-header">
+            <h2>Explore</h2>
+            <div class="search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="search-input" placeholder="Search people...">
+            </div>
+          </div>
+          <div id="search-results" class="user-list hidden"></div>
+          <div id="explore-posts" class="posts-list">
+            <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i></div>
+          </div>
+        </div>
+
+        <!-- Notifications Page -->
+        <div id="page-notifications" class="page">
+          <div class="page-header"><h2>Notifications</h2>
+            <button class="btn btn-ghost" id="mark-all-read-btn">Mark all read</button>
+          </div>
+          <div id="notifications-list">
+            <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i></div>
+          </div>
+        </div>
+
+        <!-- Messages Page -->
+        <div id="page-messages" class="page">
+          <div class="messages-layout">
+            <div class="conversations-panel">
+              <div class="page-header"><h2>Messages</h2></div>
+              <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="dm-search" placeholder="Search users to message...">
+              </div>
+              <div id="dm-search-results" class="user-list hidden"></div>
+              <div id="conversations-list"></div>
+            </div>
+            <div class="chat-panel" id="chat-panel">
+              <div class="chat-empty">
+                <i class="fa-solid fa-envelope-open-text"></i>
+                <p>Select a conversation</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Page -->
+        <div id="page-saved" class="page">
+          <div class="page-header"><h2>Saved Posts</h2></div>
+          <div id="saved-posts" class="posts-list">
+            <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i></div>
+          </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="page-profile" class="page">
+          <div id="profile-content">
+            <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Sidebar -->
+      <aside class="right-sidebar">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="global-search" placeholder="Search SocialHub...">
+        </div>
+        <div id="global-search-results" class="user-list hidden"></div>
+        <div class="suggestions-card">
+          <h3>Who to follow</h3>
+          <div id="suggestions-list"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- New Post Modal -->
+  <div class="modal-overlay hidden" id="post-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>New Post</h3>
+        <button class="icon-btn" id="close-post-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="post-compose">
+          <img id="modal-avatar" src="" class="avatar avatar-sm" alt="">
+          <textarea id="post-text" placeholder="What's happening?" rows="4"></textarea>
+        </div>
+        <div id="post-image-preview" class="hidden">
+          <img id="preview-img" src="" alt="">
+          <button class="remove-img-btn" id="remove-img"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <label class="icon-btn" for="post-image-input" title="Add image">
+          <i class="fa-solid fa-image"></i>
+          <input type="file" id="post-image-input" accept="image/*" class="hidden">
+        </label>
+        <span id="char-count" class="char-count">2000</span>
+        <button class="btn btn-primary" id="submit-post-btn">Post</button>
+      </div>
+      <p id="post-error" class="error-msg hidden"></p>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay hidden" id="edit-profile-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button class="icon-btn close-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="avatar-upload">
+          <img id="edit-avatar-preview" src="" class="avatar avatar-lg" alt="">
+          <label class="btn btn-ghost" for="edit-avatar-input">Change Photo
+            <input type="file" id="edit-avatar-input" accept="image/*" class="hidden">
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="edit-name">
+        </div>
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea id="edit-bio" rows="3" maxlength="200"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Website</label>
+          <input type="url" id="edit-website" placeholder="https://...">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost close-modal">Cancel</button>
+        <button class="btn btn-primary" id="save-profile-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Detail Modal -->
+  <div class="modal-overlay hidden" id="post-detail-modal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3>Post</h3>
+        <button class="icon-btn close-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="post-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Mobile overlay -->
+  <div class="mobile-overlay hidden" id="mobile-overlay"></div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
